@@ -2,144 +2,522 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Kartik Rupal</title>
-    <link rel="icon" type="image/png" href="D:\project\Portfolio\pics\kr.png">
-    <!-- Font Awesome CDN for icons -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" xintegrity="sha512-SnH5WK+bZxgPHs44uWIX+LLJAJ9/2PkPKZ5QiAj6Ta86w+fsb2TkcmfRyVX3pBnMFcV7oQPJkl9QevSCWr3W6A==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+    <title>Kartik Rupal — AI/ML Computational Associate</title>
+    <meta name="description" content="Portfolio of Kartik Rupal, AI/ML Computational Associate at Accenture. Specializing in machine learning, neural architectures, and intelligent systems.">
+    <link rel="icon" type="image/png" href="pics/kr.png">
+    
+    <!-- Google Fonts: Plus Jakarta Sans & JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" integrity="sha512-SnH5WK+bZxgPHs44uWIX+LLJAJ9/2PkPKZ5QiAj6Ta86w+fsb2TkcmfRyVX3pBnMFcV7oQPJkl9QevSCWr3W6A==" crossorigin="anonymous" referrerpolicy="no-referrer" />
     <link rel="stylesheet" href="styles.css">
 </head>
 <body>
 
-    <!-- New Fixed Navigation Bar (Appears on Scroll) -->
-    <nav id="main-nav">
-        <div class="container nav-container">
-            <a href="#" class="nav-logo">Kartik Rupal</a>
+    <!-- Subtle Architectural Background Grids & Accents -->
+    <div class="bg-gradient-mesh" aria-hidden="true"></div>
+    <div class="bg-grid-pattern" aria-hidden="true"></div>
+
+    <!-- Floating Top Navigation -->
+    <header class="nav-wrapper">
+        <nav id="main-nav" aria-label="Main Navigation">
+            <a href="#hero" class="nav-brand">
+                <span class="brand-monogram">KR</span>
+                <span class="brand-name">Kartik Rupal</span>
+            </a>
+            
+            <!-- Desktop Nav Links -->
             <div class="nav-links">
                 <a href="#about" class="nav-link">About</a>
                 <a href="#experience" class="nav-link">Experience</a>
                 <a href="#projects" class="nav-link">Projects</a>
+                <a href="#skills" class="nav-link">Skills</a>
                 <a href="#contact" class="nav-link">Contact</a>
             </div>
-        </div>
-    </nav>
 
-    <!-- New Hero Section -->
-    <header id="hero">
-        <div class="container hero-container">
-            <div class="hero-content">
-                <h1>Hello. <br>I'm <span class="gradient-text">Kartik.</span></h1>
-                <p class="subtitle">
-                    <span class="typed-text"></span><span class="typed-cursor">&nbsp;</span>
-                </p>
-                <p class="hero-description">
-                    I design and build intelligent applications, leveraging data to solve complex problems and create seamless user experiences.
-                </p>
-                <div class="hero-buttons">
-                    <a href="#projects" class="cta-btn">View My Work</a>
-                    <a href="\resume\Kartik_aiml.pdf" class="secondary-btn" download>Download Resume <i class="fas fa-download"></i></a>
-                </div>
+            <div class="nav-actions">
+                <a href="resume/Kartik_aiml.pdf" class="nav-resume-btn" download>
+                    <i class="fas fa-file-arrow-down"></i>
+                    <span>Resume</span>
+                </a>
+
+                <!-- Mobile Hamburger Toggle Button -->
+                <button class="mobile-menu-toggle" id="mobile-toggle" aria-label="Toggle navigation menu" aria-expanded="false">
+                    <span class="hamburger-bar"></span>
+                    <span class="hamburger-bar"></span>
+                </button>
             </div>
-            <div class="hero-image">
-                <!-- Placeholder for an image of you -->
-                <img src="\pics\pic.jpg" alt="Kartik Rupal">
+        </nav>
+
+        <!-- Mobile Dropdown Menu -->
+        <div class="mobile-menu" id="mobile-menu" aria-hidden="true">
+            <div class="mobile-menu-links">
+                <a href="#about" class="mobile-nav-link"><i class="fas fa-user"></i> About</a>
+                <a href="#experience" class="mobile-nav-link"><i class="fas fa-briefcase"></i> Experience</a>
+                <a href="#projects" class="mobile-nav-link"><i class="fas fa-layer-group"></i> Projects</a>
+                <a href="#skills" class="mobile-nav-link"><i class="fas fa-code"></i> Skills</a>
+                <a href="#contact" class="mobile-nav-link"><i class="fas fa-envelope"></i> Contact</a>
+                <a href="resume/Kartik_aiml.pdf" class="mobile-nav-link resume-link" download>
+                    <i class="fas fa-download"></i> Download Resume (PDF)
+                </a>
             </div>
         </div>
     </header>
 
-    <!-- Main Content Wrapper -->
-    <main>
-        <section id="about">
-            <div class="container">
-                <h2>About Me</h2>
-                <p style="text-align: center; max-width: 800px; margin: 0 auto 20px auto; color: var(--text-secondary);">
-                    I am a Computer Science graduate with a strong foundation in software development, Artificial Intelligence, Machine Learning, and problem-solving. Currently working at Accenture as a Packaged App Development Associate (ASE) in the AI/ML stream. Proficient in Python, SQL, backend development, and modern AI technologies.
+    <!-- Hero Section -->
+    <section id="hero">
+        <div class="container hero-container">
+            <div class="hero-content">
+                <!-- Status Badge -->
+                <div class="status-badge">
+                    <span class="status-pulse-dot"></span>
+                    <span class="status-text">AI/ML Computational Associate @ Accenture</span>
+                </div>
+
+                <h1 class="hero-headline">
+                    Engineering <span class="accent-highlight">intelligent systems</span> with computational depth.
+                </h1>
+
+                <div class="hero-typing-box">
+                    <span class="typing-label">Focus Area:</span>
+                    <span class="typed-text"></span><span class="typed-cursor">&nbsp;</span>
+                </div>
+
+                <p class="hero-bio">
+                    I design deep learning models, intelligent enterprise applications, and scalable data workflows that turn complex algorithms into reliable, production-ready software.
                 </p>
-            </div>
-        </section>
-        
-        <section id="experience">
-            <div class="container">
-                <h2>Experience</h2>
-                <div class="grid-layout">
-                    <div class="card">
-                        <h3>Packaged App Development Associate – ASE</h3>
-                        <p style="color: var(--text-secondary);">Accenture</p>
-                        <p style="font-style: italic;">March 2026 - Present</p>
-                        <ul>
-                            <li>Working in the Artificial Intelligence and Machine Learning stream, contributing to AI/ML-focused enterprise solutions and application development.</li>
-                            <li>Gaining hands-on experience in AI/ML technologies, problem-solving, application development, and collaborative delivery within an enterprise environment.</li>
-                        </ul>
+
+                <!-- Quick Snapshot Metrics -->
+                <div class="hero-metrics">
+                    <div class="metric-card">
+                        <span class="metric-val">AI/ML</span>
+                        <span class="metric-key">Enterprise Stream</span>
                     </div>
-                    <div class="card">
-                        <h3>AI Intern - Microsoft Azure AI Internship</h3>
-                        <p style="color: var(--text-secondary);">Edunet Foundation in collaboration with AICTE</p>
-                        <p style="font-style: italic;">May 2025 - June 2025</p>
-                        <ul>
-                            <li>Built a deep learning project on Hate Speech Detection using Natural Language Processing (NLP) techniques and LSTM (Long Short-Term Memory) models.</li>
-                            <li>Gained practical experience in cloud AI services, supervised/unsupervised learning, and deep learning through mentor-led sessions and hands-on projects.</li>
-                        </ul>
+                    <div class="metric-divider"></div>
+                    <div class="metric-card">
+                        <span class="metric-val">Accenture</span>
+                        <span class="metric-key">Current Role</span>
+                    </div>
+                    <div class="metric-divider"></div>
+                    <div class="metric-card">
+                        <span class="metric-val">B.Tech</span>
+                        <span class="metric-key">Computer Science</span>
+                    </div>
+                </div>
+
+                <div class="hero-cta-group">
+                    <a href="#projects" class="btn btn-primary">
+                        <span>View Projects</span>
+                        <i class="fas fa-arrow-right"></i>
+                    </a>
+                    <a href="resume/Kartik_aiml.pdf" class="btn btn-outline" download>
+                        <span>Download CV</span>
+                        <i class="fas fa-download"></i>
+                    </a>
+                </div>
+            </div>
+
+            <div class="hero-visual">
+                <div class="portrait-card">
+                    <div class="portrait-aura"></div>
+                    <div class="portrait-frame">
+                        <img src="pics/pic.jpg" alt="Kartik Rupal" class="portrait-img" onerror="this.src='pics/kr.png'">
+                    </div>
+                    <div class="portrait-chip">
+                        <i class="fas fa-microchip"></i>
+                        <span>AI/ML Stream</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <main>
+        <!-- About Section -->
+        <section id="about" class="section-block">
+            <div class="container">
+                <div class="section-heading">
+                    <span class="section-tag">01 // OVERVIEW</span>
+                    <h2 class="section-title">About Me</h2>
+                </div>
+
+                <div class="about-layout">
+                    <div class="about-card-main">
+                        <p class="about-lead-text">
+                            I am an <strong>AI/ML Computational Associate at Accenture</strong>, operating in the Artificial Intelligence and Machine Learning stream to engineer high-impact enterprise applications.
+                        </p>
+                        <p class="about-sub-text">
+                            With a formal degree in Computer Science and strong hands-on proficiency across modern deep learning frameworks, NLP, and backend architectures, I thrive on translating theoretical machine learning into robust software. My engineering philosophy emphasizes clean code, mathematical rigor, and measurable outcomes.
+                        </p>
+                    </div>
+
+                    <div class="about-capabilities">
+                        <div class="cap-card">
+                            <div class="cap-icon"><i class="fas fa-brain"></i></div>
+                            <div class="cap-info">
+                                <h4>Deep Learning & NLP</h4>
+                                <p>Neural architectures, LSTM models, CNN classification, and prompt engineering.</p>
+                            </div>
+                        </div>
+                        <div class="cap-card">
+                            <div class="cap-icon"><i class="fas fa-server"></i></div>
+                            <div class="cap-info">
+                                <h4>Backend & APIs</h4>
+                                <p>Building high-throughput microservices using Python, FastAPI, Flask, and SQL.</p>
+                            </div>
+                        </div>
+                        <div class="cap-card">
+                            <div class="cap-icon"><i class="fas fa-chart-pie"></i></div>
+                            <div class="cap-info">
+                                <h4>Data & Modeling</h4>
+                                <p>End-to-end data preparation, predictive analytics, and model evaluation metrics.</p>
+                            </div>
+                        </div>
                     </div>
                 </div>
             </div>
         </section>
 
-        <section id="projects">
+        <!-- Experience Section -->
+        <section id="experience" class="section-block">
             <div class="container">
-                <h2>Projects</h2>
-                <div class="grid-layout">
-                     <div class="card project-card">
-                        <h3 class="project-title">AI-Powered SQL Query Generator (2025)</h3>
-                        <p class="project-description">Developed a Python and Flask-based web tool that converts natural language into SQL queries.</p>
-                        <div class="project-links">
-                            <a href="/projects/sql-query-generator/" class="project-link">View Project <i class="fas fa-arrow-right"></i></a>
+                <div class="section-heading">
+                    <span class="section-tag">02 // CAREER TIMELINE</span>
+                    <h2 class="section-title">Experience</h2>
+                </div>
+
+                <div class="timeline-container">
+                    <!-- Accenture Role -->
+                    <div class="timeline-row active-role">
+                        <div class="timeline-marker">
+                            <span class="marker-dot"></span>
+                        </div>
+                        <div class="timeline-content-card">
+                            <div class="card-top-meta">
+                                <div class="org-box">
+                                    <span class="org-name">Accenture</span>
+                                    <span class="badge-role current">Current Role</span>
+                                </div>
+                                <span class="timeline-date"><i class="far fa-calendar-check"></i> March 2026 — Present</span>
+                            </div>
+
+                            <h3 class="role-designation">AI/ML Computational Associate</h3>
+
+                            <ul class="role-achievements">
+                                <li>
+                                    <i class="fas fa-circle-check"></i>
+                                    <span>Working in the <strong>Artificial Intelligence and Machine Learning stream</strong>, contributing to AI/ML-focused enterprise solutions, computational models, and application architecture.</span>
+                                </li>
+                                <li>
+                                    <i class="fas fa-circle-check"></i>
+                                    <span>Gaining hands-on delivery experience in AI/ML technologies, computational problem-solving, and collaborative delivery within an enterprise scale environment.</span>
+                                </li>
+                            </ul>
+
+                            <div class="skills-pill-row">
+                                <span class="pill-chip">Artificial Intelligence</span>
+                                <span class="pill-chip">Machine Learning</span>
+                                <span class="pill-chip">Python</span>
+                                <span class="pill-chip">Computational Models</span>
+                                <span class="pill-chip">Enterprise Architecture</span>
+                            </div>
                         </div>
                     </div>
-                     <div class="card project-card">
-                        <h3 class="project-title">Facial Expression Detection (2025)</h3>
-                        <p class="project-description">Designed and implemented a CNN based deep learning model for facial emotion recognition.</p>
-                        <div class="project-links">
-                            <a href="/projects/facial-expression-detection/" class="project-link">View Project <i class="fas fa-arrow-right"></i></a>
+
+                    <!-- Edunet / Azure AI Internship -->
+                    <div class="timeline-row">
+                        <div class="timeline-marker">
+                            <span class="marker-dot"></span>
                         </div>
-                    </div>
-                    <div class="card project-card">
-                        <h3 class="project-title">Plant Disease Detection using CNN (2024)</h3>
-                        <p class="project-description">Developed a convolutional neural network (CNN) model for plant disease detection.</p>
-                        <div class="project-links">
-                            <a href="/projects/plant-disease-detection/" class="project-link">View Project <i class="fas fa-arrow-right"></i></a>
+                        <div class="timeline-content-card">
+                            <div class="card-top-meta">
+                                <div class="org-box">
+                                    <span class="org-name">Edunet Foundation × AICTE</span>
+                                    <span class="badge-role internship">Internship</span>
+                                </div>
+                                <span class="timeline-date"><i class="far fa-calendar"></i> May 2025 — June 2025</span>
+                            </div>
+
+                            <h3 class="role-designation">AI Intern — Microsoft Azure AI Internship</h3>
+
+                            <ul class="role-achievements">
+                                <li>
+                                    <i class="fas fa-circle-check"></i>
+                                    <span>Engineered a complete deep learning project on <strong>Hate Speech Detection</strong> using Natural Language Processing (NLP) techniques and LSTM (Long Short-Term Memory) models.</span>
+                                </li>
+                                <li>
+                                    <i class="fas fa-circle-check"></i>
+                                    <span>Gained practical experience in cloud AI services, supervised/unsupervised learning, and neural network evaluations through mentor-led project execution.</span>
+                                </li>
+                            </ul>
+
+                            <div class="skills-pill-row">
+                                <span class="pill-chip">Microsoft Azure AI</span>
+                                <span class="pill-chip">NLP</span>
+                                <span class="pill-chip">LSTM Networks</span>
+                                <span class="pill-chip">Deep Learning</span>
+                                <span class="pill-chip">Python</span>
+                            </div>
                         </div>
                     </div>
                 </div>
             </div>
         </section>
 
-        <section id="skills">
+        <!-- Projects Section -->
+        <section id="projects" class="section-block">
             <div class="container">
-                <h2>Technologies</h2>
-                <div class="skills-container">
-                    <div class="skill-tag">Python</div><div class="skill-tag">SQL</div><div class="skill-tag">LangChain</div><div class="skill-tag">RAG</div><div class="skill-tag">LLMs</div><div class="skill-tag">NLP</div><div class="skill-tag">Scikit-Learn</div><div class="skill-tag">TensorFlow</div><div class="skill-tag">Keras</div><div class="skill-tag">Pandas</div><div class="skill-tag">FastAPI</div><div class="skill-tag">Flask</div><div class="skill-tag">Git</div><div class="skill-tag">Docker</div>
+                <div class="section-heading">
+                    <span class="section-tag">03 // SELECTED WORKS</span>
+                    <h2 class="section-title">Projects</h2>
+                    <p class="section-subtitle">Real-world AI systems, computer vision pipelines, and intelligent tools.</p>
+                </div>
+
+                <div class="projects-container">
+                    <!-- Featured Project: Golf Intelligence Engine (Redirect Demo Removed As Requested) -->
+                    <article class="featured-project-card">
+                        <div class="featured-badge-bar">
+                            <span class="badge-featured"><i class="fas fa-microchip"></i> Agentic AI System</span>
+                            <span class="featured-year">2026</span>
+                        </div>
+
+                        <div class="featured-body">
+                            <h3 class="featured-title">⛳ Golf Intelligence Engine (2026)</h3>
+                            <p class="featured-desc">
+                                An AI-powered Golf Analytics and Personalized Caddie Engine built with <strong>LangGraph</strong>, <strong>LangChain</strong>, <strong>Google Gemini 2.5 Flash</strong>, <strong>Streamlit</strong>, and <strong>FastAPI</strong>. Transforms 18-hole scorecards into structured analytics, deterministic risk evaluations, reflection-reviewed practice roadmaps, and an interactive PGA-certified AI Golf Coach.
+                            </p>
+
+                            <div class="featured-tags">
+                                <span class="tech-tag">LangGraph</span>
+                                <span class="tech-tag">Gemini 2.5 Flash</span>
+                                <span class="tech-tag">LangChain</span>
+                                <span class="tech-tag">Streamlit</span>
+                                <span class="tech-tag">FastAPI</span>
+                                <span class="tech-tag">SQLite Checkpointer</span>
+                            </div>
+                        </div>
+
+                        <div class="featured-actions">
+                            <a href="https://github.com/kartikrupal" target="_blank" rel="noopener noreferrer" class="btn btn-github">
+                                <i class="fab fa-github"></i>
+                                <span>View GitHub Repository</span>
+                            </a>
+                            <span class="project-status-note">
+                                <i class="fas fa-code-commit"></i> Real project link integration in progress
+                            </span>
+                        </div>
+                    </article>
+
+                    <!-- Standard Projects Grid -->
+                    <div class="sub-projects-grid">
+                        <!-- Project 1: SQL Generator -->
+                        <article class="project-mini-card">
+                            <div class="mini-header">
+                                <span class="card-index">01 // NLP & DATA</span>
+                                <span class="card-year">2025</span>
+                            </div>
+                            
+                            <h4 class="mini-title">AI-Powered SQL Query Generator</h4>
+                            <p class="mini-desc">
+                                Developed a Python and Flask-based web tool that converts intuitive natural language into accurate SQL queries, simplifying database lookups.
+                            </p>
+
+                            <div class="mini-tags">
+                                <span class="tech-tag">Python</span>
+                                <span class="tech-tag">Flask</span>
+                                <span class="tech-tag">NLP</span>
+                                <span class="tech-tag">SQL</span>
+                            </div>
+
+                            <div class="mini-actions">
+                                <a href="projects/sql-query-generator/" class="card-link-btn">
+                                    <span>View Project</span>
+                                    <i class="fas fa-arrow-up-right-from-square"></i>
+                                </a>
+                                <a href="https://github.com/kartikrupal" target="_blank" rel="noopener noreferrer" class="card-icon-btn" aria-label="GitHub">
+                                    <i class="fab fa-github"></i>
+                                </a>
+                            </div>
+                        </article>
+
+                        <!-- Project 2: Facial Expression Detection -->
+                        <article class="project-mini-card">
+                            <div class="mini-header">
+                                <span class="card-index">02 // COMPUTER VISION</span>
+                                <span class="card-year">2025</span>
+                            </div>
+                            
+                            <h4 class="mini-title">Facial Expression Detection</h4>
+                            <p class="mini-desc">
+                                Designed and implemented a Convolutional Neural Network (CNN) based deep learning model for real-time facial emotion recognition.
+                            </p>
+
+                            <div class="mini-tags">
+                                <span class="tech-tag">Computer Vision</span>
+                                <span class="tech-tag">CNN</span>
+                                <span class="tech-tag">TensorFlow</span>
+                                <span class="tech-tag">OpenCV</span>
+                            </div>
+
+                            <div class="mini-actions">
+                                <a href="projects/facial-expression-detection/" class="card-link-btn">
+                                    <span>View Project</span>
+                                    <i class="fas fa-arrow-up-right-from-square"></i>
+                                </a>
+                                <a href="https://github.com/kartikrupal" target="_blank" rel="noopener noreferrer" class="card-icon-btn" aria-label="GitHub">
+                                    <i class="fab fa-github"></i>
+                                </a>
+                            </div>
+                        </article>
+
+                        <!-- Project 3: Plant Disease Detection -->
+                        <article class="project-mini-card">
+                            <div class="mini-header">
+                                <span class="card-index">03 // APPLIED AI</span>
+                                <span class="card-year">2024</span>
+                            </div>
+                            
+                            <h4 class="mini-title">Plant Disease Detection using CNN</h4>
+                            <p class="mini-desc">
+                                Developed a convolutional neural network (CNN) model for early plant leaf disease identification and classification from visual imagery.
+                            </p>
+
+                            <div class="mini-tags">
+                                <span class="tech-tag">CNN</span>
+                                <span class="tech-tag">Keras</span>
+                                <span class="tech-tag">Image Processing</span>
+                                <span class="tech-tag">Python</span>
+                            </div>
+
+                            <div class="mini-actions">
+                                <a href="projects/plant-disease-detection/" class="card-link-btn">
+                                    <span>View Project</span>
+                                    <i class="fas fa-arrow-up-right-from-square"></i>
+                                </a>
+                                <a href="https://github.com/kartikrupal" target="_blank" rel="noopener noreferrer" class="card-icon-btn" aria-label="GitHub">
+                                    <i class="fab fa-github"></i>
+                                </a>
+                            </div>
+                        </article>
+                    </div>
                 </div>
             </div>
         </section>
 
-        <section id="contact">
+        <!-- Skills Section -->
+        <section id="skills" class="section-block">
             <div class="container">
-                <h2>Get in Touch</h2>
-                <p>Have a project in mind or just want to connect? Feel free to reach out.</p>
-                <div class="social-icons">
-                    <a href="mailto:kartik.kr20171215@gmail.com" aria-label="Email"><i class="fas fa-envelope"></i></a>
-                    <a href="https://www.linkedin.com/in/kartikrupal" target="_blank" aria-label="LinkedIn Profile"><i class="fab fa-linkedin"></i></a>
-                    <a href="https://github.com/kartikrupal" target="_blank" aria-label="GitHub Profile"><i class="fab fa-github"></i></a>
+                <div class="section-heading">
+                    <span class="section-tag">04 // TECHNICAL TOOLKIT</span>
+                    <h2 class="section-title">Skills & Technologies</h2>
+                    <p class="section-subtitle">Proficiencies organized across machine learning and backend engineering.</p>
+                </div>
+
+                <div class="skills-grid">
+                    <div class="skills-domain-card">
+                        <div class="domain-header">
+                            <div class="domain-icon"><i class="fas fa-brain"></i></div>
+                            <div>
+                                <h3>AI, Machine Learning & NLP</h3>
+                                <p>Deep learning frameworks, neural models, and data pipelines</p>
+                            </div>
+                        </div>
+                        <div class="domain-chips">
+                            <span class="chip"><i class="fab fa-python"></i> Python</span>
+                            <span class="chip">LangGraph</span>
+                            <span class="chip">LangChain</span>
+                            <span class="chip">RAG Systems</span>
+                            <span class="chip">LLMs & Prompting</span>
+                            <span class="chip">NLP & LSTMs</span>
+                            <span class="chip">TensorFlow</span>
+                            <span class="chip">Keras</span>
+                            <span class="chip">Scikit-Learn</span>
+                            <span class="chip">Pandas & NumPy</span>
+                        </div>
+                    </div>
+
+                    <div class="skills-domain-card">
+                        <div class="domain-header">
+                            <div class="domain-icon"><i class="fas fa-cubes"></i></div>
+                            <div>
+                                <h3>Backend, Data & Infrastructure</h3>
+                                <p>Service architecture, database systems, and dev tools</p>
+                            </div>
+                        </div>
+                        <div class="domain-chips">
+                            <span class="chip"><i class="fas fa-bolt"></i> FastAPI</span>
+                            <span class="chip">Flask</span>
+                            <span class="chip"><i class="fas fa-database"></i> SQL</span>
+                            <span class="chip">Streamlit</span>
+                            <span class="chip"><i class="fab fa-git-alt"></i> Git & GitHub</span>
+                            <span class="chip"><i class="fab fa-docker"></i> Docker</span>
+                            <span class="chip">REST APIs</span>
+                            <span class="chip">Problem Solving</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact" class="section-block">
+            <div class="container">
+                <div class="contact-box">
+                    <div class="contact-pill">
+                        <span class="live-pulse"></span>
+                        <span>Available for collaborations</span>
+                    </div>
+
+                    <h2 class="contact-title">Let's build something intelligent together.</h2>
+                    <p class="contact-desc">Feel free to reach out for opportunities, AI/ML engineering discussions, or project collaborations.</p>
+
+                    <!-- Interactive Email Copy Box -->
+                    <div class="email-widget">
+                        <a href="mailto:kartik.kr20171215@gmail.com" class="email-text" id="email-address">
+                            <i class="fas fa-envelope"></i>
+                            <span>kartik.kr20171215@gmail.com</span>
+                        </a>
+                        <button class="btn-copy" id="copy-email-btn" title="Copy email address" aria-label="Copy email address">
+                            <i class="far fa-copy" id="copy-icon"></i>
+                            <span id="copy-text">Copy</span>
+                        </button>
+                    </div>
+
+                    <div class="social-channels">
+                        <a href="https://www.linkedin.com/in/kartikrupal" target="_blank" rel="noopener noreferrer" class="social-channel-btn" aria-label="LinkedIn">
+                            <i class="fab fa-linkedin-in"></i>
+                            <span>LinkedIn</span>
+                        </a>
+                        <a href="https://github.com/kartikrupal" target="_blank" rel="noopener noreferrer" class="social-channel-btn" aria-label="GitHub">
+                            <i class="fab fa-github"></i>
+                            <span>GitHub</span>
+                        </a>
+                        <a href="mailto:kartik.kr20171215@gmail.com" class="social-channel-btn" aria-label="Email">
+                            <i class="fas fa-paper-plane"></i>
+                            <span>Email</span>
+                        </a>
+                    </div>
                 </div>
             </div>
         </section>
     </main>
-    
-    <footer>
-        <p>&copy; 2025 Kartik Rupal. All rights reserved.</p>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+        <div class="container footer-content">
+            <div class="footer-brand">
+                <span class="footer-author">Kartik Rupal</span>
+                <span class="footer-designation">AI/ML Computational Associate</span>
+            </div>
+            <p class="footer-copyright">&copy; 2026 Kartik Rupal. All rights reserved.</p>
+        </div>
     </footer>
 
-    <script src="script.js">
-    </script>
+    <script src="script.js"></script>
 </body>
 </html>

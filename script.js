@@ -1,97 +1,186 @@
-        document.addEventListener('DOMContentLoaded', function() {
+/**
+ * Kartik Rupal — Portfolio Interactivity & Mobile Navigation
+ * Lightweight, accessible, performant script.
+ */
 
-            // --- NAVBAR VISIBILITY ON SCROLL ---
-            const mainNav = document.getElementById('main-nav');
-            const heroSection = document.getElementById('hero');
+document.addEventListener('DOMContentLoaded', () => {
 
-            window.addEventListener('scroll', () => {
-                // Show nav when user scrolls past the hero section
-                if (window.scrollY > heroSection.offsetHeight - 50) {
-                    mainNav.classList.add('visible');
-                } else {
-                    mainNav.classList.remove('visible');
-                }
+    // --- 1. MOBILE MENU TOGGLE ---
+    const mobileToggle = document.getElementById('mobile-toggle');
+    const mobileMenu = document.getElementById('mobile-menu');
+    const mobileLinks = document.querySelectorAll('.mobile-nav-link');
+
+    if (mobileToggle && mobileMenu) {
+        mobileToggle.addEventListener('click', (e) => {
+            e.stopPropagation();
+            const isOpen = mobileMenu.classList.contains('open');
+            if (isOpen) {
+                closeMobileMenu();
+            } else {
+                openMobileMenu();
+            }
+        });
+
+        // Close when clicking any menu link
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                closeMobileMenu();
             });
+        });
 
-            // --- SMOOTH SCROLLING FOR NAV LINKS ---
-            // This now applies to the new nav bar links
-            document.querySelectorAll('.nav-link').forEach(anchor => {
-                anchor.addEventListener('click', function (e) {
-                    e.preventDefault();
-                    const targetId = this.getAttribute('href');
-                    document.querySelector(targetId).scrollIntoView({
-                        behavior: 'smooth'
-                    });
-                });
-            });
-            // Also for the CTA button
-            document.querySelector('.cta-btn').addEventListener('click', function (e) {
-                e.preventDefault();
-                document.querySelector(this.getAttribute('href')).scrollIntoView({
-                    behavior: 'smooth'
-                });
-            });
+        // Close when clicking anywhere outside
+        document.addEventListener('click', (e) => {
+            if (!mobileMenu.contains(e.target) && !mobileToggle.contains(e.target)) {
+                closeMobileMenu();
+            }
+        });
+    }
+
+    function openMobileMenu() {
+        mobileMenu.classList.add('open');
+        mobileToggle.classList.add('active');
+        mobileToggle.setAttribute('aria-expanded', 'true');
+        mobileMenu.setAttribute('aria-hidden', 'false');
+    }
+
+    function closeMobileMenu() {
+        mobileMenu.classList.remove('open');
+        mobileToggle.classList.remove('active');
+        mobileToggle.setAttribute('aria-expanded', 'false');
+        mobileMenu.setAttribute('aria-hidden', 'true');
+    }
 
 
-            // --- INTERSECTION OBSERVER FOR SECTION FADE-IN ANIMATIONS ---
-            const sections = document.querySelectorAll('section');
-            const observerOptions = {
-                root: null,
-                rootMargin: '0px',
-                threshold: 0.1
-            };
+    // --- 2. SECTION REVEAL OBSERVER ---
+    const sections = document.querySelectorAll('.section-block');
+    const observerOptions = {
+        root: null,
+        rootMargin: '0px',
+        threshold: 0.08
+    };
 
-            const sectionObserver = new IntersectionObserver((entries, observer) => {
-                entries.forEach(entry => {
-                    if (entry.isIntersecting) {
-                        entry.target.classList.add('visible');
-                        observer.unobserve(entry.target);
+    const sectionObserver = new IntersectionObserver((entries, observer) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('visible');
+                observer.unobserve(entry.target);
+            }
+        });
+    }, observerOptions);
+
+    sections.forEach(sec => sectionObserver.observe(sec));
+
+
+    // --- 3. SCROLLSPY (DESKTOP NAV HIGHLIGHT) ---
+    const desktopNavLinks = document.querySelectorAll('.nav-link');
+    const trackedSections = document.querySelectorAll('section[id]');
+
+    function updateActiveNav() {
+        const scrollPosition = window.scrollY + 220;
+
+        trackedSections.forEach(section => {
+            const top = section.offsetTop;
+            const height = section.offsetHeight;
+            const id = section.getAttribute('id');
+
+            if (scrollPosition >= top && scrollPosition < top + height) {
+                desktopNavLinks.forEach(link => {
+                    link.classList.remove('active');
+                    if (link.getAttribute('href') === `#${id}`) {
+                        link.classList.add('active');
                     }
                 });
-            }, observerOptions);
-
-            sections.forEach(section => {
-                sectionObserver.observe(section);
-            });
-
-            // --- TYPING ANIMATION ---
-            const typedTextSpan = document.querySelector(".typed-text");
-            const cursorSpan = document.querySelector(".typed-cursor");
-            const textArray = ["AI & ML Engineer", "Data Scientist", "Full-Stack Developer", "Problem Solver"];
-            const typingDelay = 100;
-            const erasingDelay = 50;
-            const newTextDelay = 2000;
-            let textArrayIndex = 0;
-            let charIndex = 0;
-
-            function type() {
-                if (charIndex < textArray[textArrayIndex].length) {
-                    if (!cursorSpan.classList.contains("typing")) cursorSpan.classList.add("typing");
-                    typedTextSpan.textContent += textArray[textArrayIndex].charAt(charIndex);
-                    charIndex++;
-                    setTimeout(type, typingDelay);
-                } else {
-                    cursorSpan.classList.remove("typing");
-                    setTimeout(erase, newTextDelay);
-                }
             }
-
-            function erase() {
-                if (charIndex > 0) {
-                    if (!cursorSpan.classList.contains("typing")) cursorSpan.classList.add("typing");
-                    typedTextSpan.textContent = textArray[textArrayIndex].substring(0, charIndex - 1);
-                    charIndex--;
-                    setTimeout(erase, erasingDelay);
-                } else {
-                    cursorSpan.classList.remove("typing");
-                    textArrayIndex++;
-                    if (textArrayIndex >= textArray.length) textArrayIndex = 0;
-                    setTimeout(type, typingDelay + 1100);
-                }
-            }
-            
-            if (typedTextSpan && cursorSpan) {
-                setTimeout(type, newTextDelay + 250);
-            }
-
         });
+    }
+
+    window.addEventListener('scroll', updateActiveNav, { passive: true });
+    updateActiveNav();
+
+
+    // --- 4. COPY EMAIL TO CLIPBOARD WITH FEEDBACK ---
+    const copyBtn = document.getElementById('copy-email-btn');
+    const copyText = document.getElementById('copy-text');
+    const copyIcon = document.getElementById('copy-icon');
+    const emailToCopy = 'kartik.kr20171215@gmail.com';
+
+    if (copyBtn) {
+        copyBtn.addEventListener('click', async () => {
+            try {
+                if (navigator.clipboard && window.isSecureContext) {
+                    await navigator.clipboard.writeText(emailToCopy);
+                } else {
+                    const tempInput = document.createElement('textarea');
+                    tempInput.value = emailToCopy;
+                    tempInput.style.position = 'fixed';
+                    tempInput.style.opacity = '0';
+                    document.body.appendChild(tempInput);
+                    tempInput.focus();
+                    tempInput.select();
+                    document.execCommand('copy');
+                    document.body.removeChild(tempInput);
+                }
+
+                // Success visual state
+                copyBtn.classList.add('copied');
+                copyText.textContent = 'Copied!';
+                copyIcon.className = 'fas fa-check';
+
+                setTimeout(() => {
+                    copyBtn.classList.remove('copied');
+                    copyText.textContent = 'Copy';
+                    copyIcon.className = 'far fa-copy';
+                }, 2200);
+            } catch (err) {
+                console.error('Failed to copy: ', err);
+            }
+        });
+    }
+
+
+    // --- 5. TYPING ANIMATION ---
+    const typedTextSpan = document.querySelector(".typed-text");
+    const cursorSpan = document.querySelector(".typed-cursor");
+    const textArray = [
+        "Deep Neural Networks",
+        "Machine Learning Pipelines",
+        "Applied AI Solutions",
+        "Computational Systems",
+        "NLP & Computer Vision"
+    ];
+    
+    const typingDelay = 75;
+    const erasingDelay = 35;
+    const newTextDelay = 2200;
+    let textArrayIndex = 0;
+    let charIndex = 0;
+
+    function type() {
+        if (!typedTextSpan) return;
+        if (charIndex < textArray[textArrayIndex].length) {
+            typedTextSpan.textContent += textArray[textArrayIndex].charAt(charIndex);
+            charIndex++;
+            setTimeout(type, typingDelay);
+        } else {
+            setTimeout(erase, newTextDelay);
+        }
+    }
+
+    function erase() {
+        if (!typedTextSpan) return;
+        if (charIndex > 0) {
+            typedTextSpan.textContent = textArray[textArrayIndex].substring(0, charIndex - 1);
+            charIndex--;
+            setTimeout(erase, erasingDelay);
+        } else {
+            textArrayIndex++;
+            if (textArrayIndex >= textArray.length) textArrayIndex = 0;
+            setTimeout(type, typingDelay + 400);
+        }
+    }
+
+    if (typedTextSpan && cursorSpan) {
+        setTimeout(type, 1000);
+    }
+
+});

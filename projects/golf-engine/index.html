@@ -1,0 +1,1069 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Golf Intelligence Engine | Kartik Rupal</title>
+    <link rel="icon" type="image/png" href="../../pics/kr.png">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link rel="stylesheet" href="../../styles.css">
+    <style>
+        /* Specific enhancements for Golf Engine Subpage */
+        .project-page-header {
+            padding: 30px 0 20px 0;
+            border-bottom: 1px solid var(--border-color);
+            background: rgba(13, 17, 23, 0.9);
+            position: sticky;
+            top: 0;
+            z-index: 999;
+            backdrop-filter: blur(10px);
+        }
+
+        .header-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--accent-color-1);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: transform 0.2s ease, color 0.2s ease;
+        }
+
+        .back-link:hover {
+            color: #a78bfa;
+            transform: translateX(-4px);
+        }
+
+        .engine-hero {
+            padding: 60px 0 40px 0;
+            text-align: center;
+        }
+
+        .engine-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(139, 92, 246, 0.15);
+            color: #a78bfa;
+            border: 1px solid rgba(139, 92, 246, 0.35);
+            padding: 6px 16px;
+            border-radius: 24px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+            margin-bottom: 18px;
+        }
+
+        .engine-title {
+            font-size: 3rem;
+            font-weight: 900;
+            margin-bottom: 15px;
+            background: var(--accent-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .engine-subtitle {
+            font-size: 1.15rem;
+            color: var(--text-secondary);
+            max-width: 800px;
+            margin: 0 auto 30px auto;
+            line-height: 1.8;
+        }
+
+        /* Runner Control Panel */
+        .runner-panel {
+            background: var(--secondary-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 30px;
+            margin-bottom: 40px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+        }
+
+        .panel-heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .status-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            background: rgba(16, 185, 129, 0.15);
+            color: #10b981;
+            border: 1px solid rgba(16, 185, 129, 0.3);
+        }
+
+        .status-pill.offline {
+            background: rgba(239, 68, 68, 0.15);
+            color: #ef4444;
+            border-color: rgba(239, 68, 68, 0.3);
+        }
+
+        .status-indicator {
+            width: 9px;
+            height: 9px;
+            border-radius: 50%;
+            background-color: currentColor;
+            display: inline-block;
+            box-shadow: 0 0 8px currentColor;
+        }
+
+        .runner-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .runner-card {
+            background: rgba(13, 17, 23, 0.6);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 22px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            transition: all 0.3s ease;
+        }
+
+        .runner-card:hover {
+            border-color: var(--accent-color-1);
+            transform: translateY(-3px);
+        }
+
+        .runner-card h4 {
+            font-size: 1.15rem;
+            color: var(--text-primary);
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .runner-card p {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            margin-bottom: 20px;
+            line-height: 1.6;
+        }
+
+        .btn-launch {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 10px 18px;
+            background: var(--accent-gradient);
+            color: white;
+            font-weight: 600;
+            border-radius: 8px;
+            text-decoration: none;
+            border: none;
+            cursor: pointer;
+            font-size: 0.9rem;
+            transition: opacity 0.3s ease;
+        }
+
+        .btn-launch:hover {
+            opacity: 0.9;
+        }
+
+        .btn-outline {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 9px 18px;
+            background: transparent;
+            color: var(--text-primary);
+            font-weight: 600;
+            border-radius: 8px;
+            text-decoration: none;
+            border: 1px solid var(--border-color);
+            cursor: pointer;
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+        }
+
+        .btn-outline:hover {
+            border-color: var(--accent-color-1);
+            color: var(--accent-color-1);
+        }
+
+        /* Iframe preview */
+        #iframe-container {
+            display: none;
+            width: 100%;
+            height: 750px;
+            border-radius: 12px;
+            overflow: hidden;
+            border: 1px solid var(--border-color);
+            margin-top: 25px;
+            background: #0e1117;
+        }
+
+        #iframe-container iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+
+        /* Simulator Styles */
+        .simulator-section {
+            background: var(--secondary-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 35px;
+            margin-bottom: 40px;
+        }
+
+        .course-selector-bar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 25px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .select-group {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .select-group select, .select-group button {
+            background: #0d1117;
+            color: var(--text-primary);
+            border: 1px solid var(--border-color);
+            padding: 9px 16px;
+            border-radius: 8px;
+            font-size: 0.9rem;
+            outline: none;
+        }
+
+        .select-group select:focus {
+            border-color: var(--accent-color-1);
+        }
+
+        .preset-pills {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .preset-btn {
+            background: #21262d;
+            border: 1px solid var(--border-color);
+            color: var(--text-secondary);
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .preset-btn:hover, .preset-btn.active {
+            background: rgba(139, 92, 246, 0.25);
+            color: #c4b5fd;
+            border-color: var(--accent-color-1);
+        }
+
+        /* Scorecard Table */
+        .scorecard-table-wrapper {
+            overflow-x: auto;
+            margin-bottom: 25px;
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+        }
+
+        .scorecard-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.85rem;
+            text-align: center;
+            background: #0d1117;
+        }
+
+        .scorecard-table th, .scorecard-table td {
+            padding: 8px 10px;
+            border: 1px solid #21262d;
+            white-space: nowrap;
+        }
+
+        .scorecard-table th {
+            background: #161b22;
+            color: var(--text-secondary);
+            font-weight: 600;
+        }
+
+        .scorecard-table tr.totals-row {
+            background: #161b22;
+            font-weight: bold;
+        }
+
+        /* Workflow Animation Bar */
+        .pipeline-progress {
+            display: flex;
+            gap: 10px;
+            margin: 25px 0;
+            overflow-x: auto;
+            padding-bottom: 10px;
+        }
+
+        .pipe-node {
+            background: #161b22;
+            border: 1px solid var(--border-color);
+            padding: 10px 14px;
+            border-radius: 8px;
+            font-size: 0.8rem;
+            white-space: nowrap;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--text-secondary);
+            transition: all 0.3s ease;
+        }
+
+        .pipe-node.active {
+            border-color: var(--accent-color-1);
+            color: white;
+            background: rgba(139, 92, 246, 0.2);
+            box-shadow: 0 0 10px rgba(139, 92, 246, 0.4);
+        }
+
+        .pipe-node.done {
+            border-color: #10b981;
+            color: #10b981;
+            background: rgba(16, 185, 129, 0.1);
+        }
+
+        /* Results Display */
+        .results-container {
+            margin-top: 30px;
+            display: none;
+            animation: fadeIn 0.5s ease-in-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(15px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .kpi-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 16px;
+            margin-bottom: 25px;
+        }
+
+        .kpi-card {
+            background: #0d1117;
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 18px;
+            text-align: center;
+        }
+
+        .kpi-card .val {
+            font-size: 2rem;
+            font-weight: 800;
+            margin: 6px 0;
+            color: var(--text-primary);
+        }
+
+        .kpi-card .lbl {
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .debrief-card {
+            background: #0d1117;
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 24px;
+            margin-bottom: 20px;
+        }
+
+        .debrief-card h4 {
+            font-size: 1.15rem;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        /* AI Chat Box */
+        .chat-section {
+            background: var(--secondary-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 30px;
+            margin-bottom: 40px;
+        }
+
+        .chat-box {
+            background: #0d1117;
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            height: 350px;
+            overflow-y: auto;
+            padding: 20px;
+            margin-bottom: 15px;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .chat-bubble {
+            max-width: 80%;
+            padding: 12px 16px;
+            border-radius: 12px;
+            font-size: 0.9rem;
+            line-height: 1.5;
+        }
+
+        .chat-bubble.ai {
+            background: #161b22;
+            border: 1px solid var(--border-color);
+            align-self: flex-start;
+        }
+
+        .chat-bubble.user {
+            background: rgba(139, 92, 246, 0.25);
+            border: 1px solid rgba(139, 92, 246, 0.4);
+            align-self: flex-end;
+            color: white;
+        }
+
+        .chat-chips {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-bottom: 15px;
+        }
+
+        .chip {
+            background: #161b22;
+            border: 1px solid var(--border-color);
+            color: var(--text-secondary);
+            font-size: 0.8rem;
+            padding: 6px 12px;
+            border-radius: 16px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .chip:hover {
+            color: var(--accent-color-1);
+            border-color: var(--accent-color-1);
+        }
+
+        .chat-input-bar {
+            display: flex;
+            gap: 10px;
+        }
+
+        .chat-input-bar input {
+            flex: 1;
+            background: #0d1117;
+            border: 1px solid var(--border-color);
+            padding: 12px 18px;
+            border-radius: 8px;
+            color: var(--text-primary);
+            font-size: 0.95rem;
+            outline: none;
+        }
+
+        .chat-input-bar input:focus {
+            border-color: var(--accent-color-1);
+        }
+
+        /* CLI Code Block */
+        .code-snippet {
+            background: #0d1117;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 16px;
+            font-family: 'Consolas', monospace;
+            font-size: 0.9rem;
+            color: #e6edf3;
+            overflow-x: auto;
+            position: relative;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header Navigation -->
+    <header class="project-page-header">
+        <div class="container header-nav">
+            <a href="../../index.html" class="back-link">
+                <i class="fas fa-arrow-left"></i> Back to Portfolio
+            </a>
+            <div style="display: flex; align-items: center; gap: 15px;">
+                <span class="status-pill" id="live-server-badge">
+                    <span class="status-indicator"></span> Streamlit Ready (8501)
+                </span>
+                <a href="https://github.com/kartikrupal" target="_blank" class="btn-outline" style="padding: 6px 12px; font-size: 0.8rem;">
+                    <i class="fab fa-github"></i> GitHub
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <!-- Hero Section -->
+        <section class="engine-hero" style="opacity: 1; transform: none; padding-top: 30px;">
+            <div class="engine-badge">
+                <i class="fas fa-golf-ball"></i> LangGraph Agentic AI Engine
+            </div>
+            <h1 class="engine-title">⛳ Golf Intelligence Engine</h1>
+            <p class="engine-subtitle">
+                An AI-driven golf analytics and personalized caddie engine built with <strong>LangGraph</strong>, <strong>LangChain</strong>, <strong>Google Gemini 2.5 Flash</strong>, <strong>Streamlit</strong>, and <strong>FastAPI</strong>.
+                Transforms 18-hole scorecards into structured performance analytics, deterministic risk evaluations, reflection-reviewed practice roadmaps, and an interactive PGA-certified AI Golf Coach.
+            </p>
+        </section>
+
+        <!-- Launcher Control Panel -->
+        <section class="runner-panel" style="opacity: 1; transform: none; padding: 25px;">
+            <div class="panel-heading">
+                <div>
+                    <h3 style="margin-bottom: 5px;">🚀 Application Launch Center</h3>
+                    <p style="color: var(--text-secondary); font-size: 0.9rem;">
+                        Run the native Streamlit application locally or test the in-browser simulator below.
+                    </p>
+                </div>
+            </div>
+
+            <div class="runner-grid">
+                <!-- Option 1: Live Streamlit UI -->
+                <div class="runner-card">
+                    <div>
+                        <h4><i class="fas fa-desktop" style="color: #3b82f6;"></i> Streamlit Web UI</h4>
+                        <p>Launch or preview the 4-step interactive scoring wizard, live LangGraph streaming updates, and AI Caddie chat on port 8501.</p>
+                    </div>
+                    <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+                        <a href="http://localhost:8501" target="_blank" class="btn-launch" id="btn-open-streamlit">
+                            <i class="fas fa-external-link-alt"></i> Open App (8501)
+                        </a>
+                        <button class="btn-outline" onclick="toggleIframe()">
+                            <i class="fas fa-tv"></i> Embed in Page
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Option 2: 1-Click Batch Runner -->
+                <div class="runner-card">
+                    <div>
+                        <h4><i class="fas fa-play-circle" style="color: #10b981;"></i> 1-Click Windows Launcher</h4>
+                        <p>Run the launcher script to automatically boot the virtual environment and serve the Streamlit app.</p>
+                    </div>
+                    <div class="code-snippet" style="margin: 0; padding: 10px; font-size: 0.8rem;">
+                        .\run_golf_engine.bat
+                    </div>
+                </div>
+
+                <!-- Option 3: FastAPI Backend -->
+                <div class="runner-card">
+                    <div>
+                        <h4><i class="fas fa-server" style="color: #a78bfa;"></i> FastAPI REST Service</h4>
+                        <p>Explore OpenAPI docs for course catalog retrieval, round creation, and LangGraph pipeline execution endpoints.</p>
+                    </div>
+                    <div>
+                        <a href="http://localhost:8000/docs" target="_blank" class="btn-outline">
+                            <i class="fas fa-code"></i> API Docs (8000)
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Embedded Iframe Section -->
+            <div id="iframe-container">
+                <iframe id="streamlit-frame" src="about:blank" title="Golf Intelligence Engine Streamlit App"></iframe>
+            </div>
+        </section>
+
+        <!-- Interactive In-Browser Golf Simulator & Analytics -->
+        <section class="simulator-section" style="opacity: 1; transform: none;">
+            <div class="panel-heading">
+                <div>
+                    <h2 style="text-align: left; font-size: 1.8rem; margin-bottom: 5px;">
+                        ⚡ In-Browser Golf Engine & LangGraph Simulator
+                    </h2>
+                    <p style="color: var(--text-secondary); font-size: 0.9rem;">
+                        Experience the exact state machine and risk evaluation algorithm directly on this web page.
+                    </p>
+                </div>
+                <div class="preset-pills">
+                    <span style="font-size: 0.85rem; color: var(--text-secondary); align-self: center;">Load Round:</span>
+                    <button class="preset-btn active" onclick="loadPreset('normal')">Even Par 72 (Normal Risk)</button>
+                    <button class="preset-btn" onclick="loadPreset('high')">84 (+12) (High Risk)</button>
+                    <button class="preset-btn" onclick="loadPreset('scratch')">69 (-3) (Scratch Round)</button>
+                </div>
+            </div>
+
+            <!-- Course Selector -->
+            <div class="course-selector-bar">
+                <div class="select-group">
+                    <label for="course-select"><i class="fas fa-map-marker-alt"></i> Course:</label>
+                    <select id="course-select" onchange="updateCourse()">
+                        <option value="cgc">⛳ Chandigarh Golf Club (Par 72, 7,202 yds)</option>
+                        <option value="dgc">⛳ Delhi Golf Club - Lodhi Course (Par 72, 6,972 yds)</option>
+                        <option value="dlf">⛳ DLF Golf and Country Club (Par 72, 7,381 yds)</option>
+                        <option value="pebble">⛳ Pebble Beach Golf Links (Par 72, 7,075 yds)</option>
+                    </select>
+                </div>
+                <button class="btn-launch" onclick="runSimulation()" style="font-size: 1rem; padding: 11px 24px;">
+                    <i class="fas fa-bolt"></i> Run LangGraph Pipeline
+                </button>
+            </div>
+
+            <!-- Pipeline State Visualizer -->
+            <div class="pipeline-progress" id="pipeline-nodes">
+                <div class="pipe-node" id="node-load"><i class="fas fa-folder-open"></i> Load Round</div>
+                <div class="pipe-node" id="node-validate"><i class="fas fa-check-circle"></i> Validate</div>
+                <div class="pipe-node" id="node-parallel"><i class="fas fa-network-wired"></i> Driving / Putting / Scoring</div>
+                <div class="pipe-node" id="node-risk"><i class="fas fa-exclamation-triangle"></i> Risk Analysis</div>
+                <div class="pipe-node" id="node-routing"><i class="fas fa-random"></i> Risk Routing</div>
+                <div class="pipe-node" id="node-detailed"><i class="fas fa-brain"></i> LLM Analysis</div>
+                <div class="pipe-node" id="node-reflect"><i class="fas fa-sync-alt"></i> Reflection Loop</div>
+                <div class="pipe-node" id="node-end"><i class="fas fa-flag-checkered"></i> Complete</div>
+            </div>
+
+            <!-- Interactive Scorecard Table -->
+            <div class="scorecard-table-wrapper">
+                <table class="scorecard-table" id="scorecard-table">
+                    <thead>
+                        <tr>
+                            <th>Hole</th>
+                            <th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th><th>8</th><th>9</th>
+                            <th>OUT</th>
+                            <th>10</th><th>11</th><th>12</th><th>13</th><th>14</th><th>15</th><th>16</th><th>17</th><th>18</th>
+                            <th>IN</th>
+                            <th>TOTAL</th>
+                        </tr>
+                    </thead>
+                    <tbody id="scorecard-body">
+                        <!-- Populated by JS -->
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Output Results Section -->
+            <div class="results-container" id="results-display">
+                <h3 style="margin-bottom: 20px; font-size: 1.4rem;">📊 Analysis Output & Strategic Debrief</h3>
+                
+                <div class="kpi-grid">
+                    <div class="kpi-card">
+                        <div class="lbl">Total Score</div>
+                        <div class="val" id="res-score">72</div>
+                        <div style="font-size: 0.85rem; color: #10b981;" id="res-topar">E (Even Par)</div>
+                    </div>
+                    <div class="kpi-card">
+                        <div class="lbl">Fairways Hit</div>
+                        <div class="val" id="res-fairway">100%</div>
+                        <div style="font-size: 0.85rem;" id="res-driving-risk">Driving: Very Low Risk</div>
+                    </div>
+                    <div class="kpi-card">
+                        <div class="lbl">Avg Putts / Hole</div>
+                        <div class="val" id="res-putts">2.0</div>
+                        <div style="font-size: 0.85rem;" id="res-putting-risk">0 Three-Putts (Low Risk)</div>
+                    </div>
+                    <div class="kpi-card">
+                        <div class="lbl">Overall Risk Level</div>
+                        <div class="val" id="res-overall-risk" style="color: #10b981;">NORMAL</div>
+                        <div style="font-size: 0.85rem; color: var(--text-secondary);" id="res-route-taken">Route: OverallAnalysis</div>
+                    </div>
+                </div>
+
+                <!-- Structured Debrief -->
+                <div class="debrief-card">
+                    <h4><i class="fas fa-clipboard-check" style="color: #3b82f6;"></i> Executive Performance Debrief</h4>
+                    <p id="res-summary" style="color: var(--text-secondary); line-height: 1.7; margin-bottom: 15px;">
+                        This was an incredibly consistent round, finishing at even par with 18 pars. Outstanding driving accuracy kept you out of trouble, and zero three-putts ensured solid green efficiency.
+                    </p>
+                    <div style="margin-top: 15px;">
+                        <strong style="color: var(--text-primary); font-size: 0.95rem;">Key Strengths:</strong>
+                        <ul id="res-strengths" style="margin-left: 20px; margin-top: 8px; color: var(--text-secondary); line-height: 1.8;">
+                            <li>100% fairways in regulation — elite off-the-tee precision.</li>
+                            <li>Zero three-putts throughout all 18 holes.</li>
+                        </ul>
+                    </div>
+                    <div style="margin-top: 15px;">
+                        <strong style="color: var(--text-primary); font-size: 0.95rem;">Coaching Priority & Next Step:</strong>
+                        <p id="res-nextstep" style="color: var(--text-secondary); margin-top: 6px; line-height: 1.7;">
+                            Improve approach shot proximity to convert more birdie opportunities. Practice wedge ladder drills at 50, 75, and 100 yards.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- AI Caddie Chat Simulator -->
+        <section class="chat-section" style="opacity: 1; transform: none;">
+            <div class="panel-heading">
+                <div>
+                    <h2 style="text-align: left; font-size: 1.8rem; margin-bottom: 5px;">
+                        🏌️ Context-Aware PGA AI Caddie Coach
+                    </h2>
+                    <p style="color: var(--text-secondary); font-size: 0.9rem;">
+                        Interactive AI coach with full hole-by-hole context and round intelligence.
+                    </p>
+                </div>
+            </div>
+
+            <div class="chat-box" id="caddie-chat">
+                <div class="chat-bubble ai">
+                    ⛳ <strong>AI Coach:</strong> Welcome! I've loaded your round data. Feel free to ask me anything about your driving stats, putting leaks, risk routing, or customized practice drills.
+                </div>
+            </div>
+
+            <div class="chat-chips">
+                <span class="chip" onclick="askCaddie('Why was my driving marked high risk?')">Why was my driving marked high risk?</span>
+                <span class="chip" onclick="askCaddie('How do I eliminate my three-putts?')">How do I eliminate my three-putts?</span>
+                <span class="chip" onclick="askCaddie('What drill should I practice next?')">What drill should I practice next?</span>
+                <span class="chip" onclick="askCaddie('Analyze hole 7 where I had trouble.')">Analyze hole 7 where I had trouble.</span>
+            </div>
+
+            <div class="chat-input-bar">
+                <input type="text" id="chat-input" placeholder="Ask your AI Golf Coach a question..." onkeydown="if(event.key==='Enter') sendChatMessage()">
+                <button class="btn-launch" onclick="sendChatMessage()">Send <i class="fas fa-paper-plane"></i></button>
+            </div>
+        </section>
+
+        <!-- Architecture & Technical Deep Dive -->
+        <section class="card" style="opacity: 1; transform: none; margin-bottom: 60px;">
+            <h3 style="font-size: 1.6rem; margin-bottom: 20px;">🏛 System Architecture & State Machine</h3>
+            <p style="color: var(--text-secondary); line-height: 1.8; margin-bottom: 20px;">
+                The Golf Intelligence Engine executes a deterministic state graph compiled with LangGraph. 
+                After scorecard validation, parallel worker nodes compute <strong>Driving</strong>, <strong>Putting</strong>, and <strong>Scoring</strong> metrics simultaneously. 
+                The results fan in to <strong>RiskAnalysis</strong>, which evaluates whether to route into the <strong>High-Risk Detailed Analysis</strong> (backed by a reflection evaluation loop) or the <strong>Normal-Risk Overall Analysis</strong>.
+            </p>
+
+            <div style="background: #0d1117; padding: 20px; border-radius: 12px; border: 1px solid var(--border-color); font-family: monospace; font-size: 0.85rem; line-height: 1.6; color: #8b949e; overflow-x: auto;">
+                START ──► Load Round ──► Validate ──┬──► Driving Analysis ──┬──► Risk ──► Routing ──┐<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;├──► Putting Analysis ──┤&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;▲&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;│<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;└──► Scoring Analysis ──┘&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;│ (Loop)&nbsp;&nbsp;│<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;▼&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;│<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;High Risk ──► Detailed Analysis ◄─── Review &nbsp;│<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Normal Risk ─► Overall Analysis ──────────────┤<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;▼<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;END (Persisted)
+            </div>
+
+            <div style="margin-top: 25px;">
+                <h4 style="margin-bottom: 10px;">🛠 Local Terminal Commands:</h4>
+                <div class="code-snippet">
+                    # 1. Run Interactive Streamlit UI<br>
+                    .\venv\Scripts\streamlit.exe run ui\streamlit_app.py<br><br>
+                    # 2. Run CLI Pipeline directly<br>
+                    .\venv\Scripts\python.exe main.py<br><br>
+                    # 3. Run FastAPI Backend<br>
+                    .\venv\Scripts\uvicorn.exe backend.main:app --reload --port 8000
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 Kartik Rupal. All rights reserved. | <a href="../../index.html" style="color: var(--accent-color-1); text-decoration: none;">Portfolio Home</a></p>
+        </div>
+    </footer>
+
+    <!-- Interactive Golf Engine Client Script -->
+    <script>
+        // Preset Hole Data
+        const PRESETS = {
+            normal: {
+                pars: [4,4,3,4,5,4,4,3,5, 4,4,3,5,4,4,3,4,5],
+                strokes: [4,4,3,4,5,4,4,3,5, 4,4,3,5,4,4,3,4,5],
+                putts: [2,2,2,2,2,2,2,2,2, 2,2,2,2,2,2,2,2,2],
+                fairways: [true,true,true,true,true,true,true,true,true, true,true,true,true,true,true,true,true,true],
+                penalties: [0,0,0,0,0,0,0,0,0, 0,0,0,0,0,0,0,0,0]
+            },
+            high: {
+                pars: [4,4,3,4,5,4,4,3,5, 4,4,3,5,4,4,3,4,5],
+                strokes: [5,5,3,6,7,4,6,4,6, 5,5,4,6,5,4,3,5,7],
+                putts: [3,2,2,3,3,2,3,2,2, 2,2,2,3,2,2,1,2,3],
+                fairways: [false,true,true,false,false,true,false,true,false, true,false,true,false,true,false,true,false,false],
+                penalties: [0,0,0,1,1,0,1,0,0, 0,0,0,1,0,0,0,0,1]
+            },
+            scratch: {
+                pars: [4,4,3,4,5,4,4,3,5, 4,4,3,5,4,4,3,4,5],
+                strokes: [4,3,3,4,4,4,4,2,5, 4,4,3,4,4,5,3,4,5], // -3 (69)
+                putts: [2,1,2,2,1,2,2,1,2, 2,2,2,1,2,3,2,2,2],
+                fairways: [true,true,true,true,true,true,true,true,true, true,true,true,true,true,false,true,true,true],
+                penalties: [0,0,0,0,0,0,0,0,0, 0,0,0,0,0,0,0,0,0]
+            }
+        };
+
+        let currentHoles = JSON.parse(JSON.stringify(PRESETS.normal));
+
+        function renderScorecard() {
+            const tbody = document.getElementById('scorecard-body');
+            
+            // Build Par row
+            let parRow = '<tr><td style="font-weight:600; text-align:left;">Par</td>';
+            let outPar = 0, inPar = 0;
+            for(let i=0; i<9; i++) { parRow += `<td>${currentHoles.pars[i]}</td>`; outPar += currentHoles.pars[i]; }
+            parRow += `<td style="font-weight:bold;">${outPar}</td>`;
+            for(let i=9; i<18; i++) { parRow += `<td>${currentHoles.pars[i]}</td>`; inPar += currentHoles.pars[i]; }
+            parRow += `<td style="font-weight:bold;">${inPar}</td><td style="font-weight:bold;">${outPar + inPar}</td></tr>`;
+
+            // Build Strokes row
+            let strokeRow = '<tr><td style="font-weight:600; text-align:left;">Strokes</td>';
+            let outStrokes = 0, inStrokes = 0;
+            for(let i=0; i<9; i++) {
+                const diff = currentHoles.strokes[i] - currentHoles.pars[i];
+                const color = diff < 0 ? '#10b981' : (diff > 0 ? '#ef4444' : 'inherit');
+                strokeRow += `<td style="color:${color}; font-weight:600;">${currentHoles.strokes[i]}</td>`;
+                outStrokes += currentHoles.strokes[i];
+            }
+            strokeRow += `<td style="font-weight:bold;">${outStrokes}</td>`;
+            for(let i=9; i<18; i++) {
+                const diff = currentHoles.strokes[i] - currentHoles.pars[i];
+                const color = diff < 0 ? '#10b981' : (diff > 0 ? '#ef4444' : 'inherit');
+                strokeRow += `<td style="color:${color}; font-weight:600;">${currentHoles.strokes[i]}</td>`;
+                inStrokes += currentHoles.strokes[i];
+            }
+            strokeRow += `<td style="font-weight:bold;">${inStrokes}</td><td style="font-weight:bold; color:var(--accent-color-1);">${outStrokes + inStrokes}</td></tr>`;
+
+            // Build Putts row
+            let puttRow = '<tr><td style="font-weight:600; text-align:left;">Putts</td>';
+            let outPutts = 0, inPutts = 0;
+            for(let i=0; i<9; i++) {
+                const color = currentHoles.putts[i] >= 3 ? '#f59e0b' : 'inherit';
+                puttRow += `<td style="color:${color};">${currentHoles.putts[i]}</td>`;
+                outPutts += currentHoles.putts[i];
+            }
+            puttRow += `<td style="font-weight:bold;">${outPutts}</td>`;
+            for(let i=9; i<18; i++) {
+                const color = currentHoles.putts[i] >= 3 ? '#f59e0b' : 'inherit';
+                puttRow += `<td style="color:${color};">${currentHoles.putts[i]}</td>`;
+                inPutts += currentHoles.putts[i];
+            }
+            puttRow += `<td style="font-weight:bold;">${inPutts}</td><td style="font-weight:bold;">${outPutts + inPutts}</td></tr>`;
+
+            // Build Fairway Hit row
+            let fwRow = '<tr><td style="font-weight:600; text-align:left;">Fairway</td>';
+            let outFw = 0, inFw = 0;
+            for(let i=0; i<9; i++) {
+                fwRow += `<td>${currentHoles.fairways[i] ? '<i class="fas fa-check" style="color:#10b981;"></i>' : '<i class="fas fa-times" style="color:#ef4444;"></i>'}</td>`;
+                if(currentHoles.fairways[i]) outFw++;
+            }
+            fwRow += `<td>${outFw}/9</td>`;
+            for(let i=9; i<18; i++) {
+                fwRow += `<td>${currentHoles.fairways[i] ? '<i class="fas fa-check" style="color:#10b981;"></i>' : '<i class="fas fa-times" style="color:#ef4444;"></i>'}</td>`;
+                if(currentHoles.fairways[i]) inFw++;
+            }
+            fwRow += `<td>${inFw}/9</td><td style="font-weight:bold;">${outFw + inFw}/18</td></tr>`;
+
+            tbody.innerHTML = parRow + strokeRow + puttRow + fwRow;
+        }
+
+        function loadPreset(type) {
+            document.querySelectorAll('.preset-btn').forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+            currentHoles = JSON.parse(JSON.stringify(PRESETS[type]));
+            renderScorecard();
+            document.getElementById('results-display').style.display = 'none';
+        }
+
+        function updateCourse() {
+            // Optional course switch tweaks
+            renderScorecard();
+        }
+
+        function runSimulation() {
+            const nodes = ['node-load', 'node-validate', 'node-parallel', 'node-risk', 'node-routing', 'node-detailed', 'node-reflect', 'node-end'];
+            nodes.forEach(id => {
+                const el = document.getElementById(id);
+                el.className = 'pipe-node';
+            });
+
+            let step = 0;
+            const interval = setInterval(() => {
+                if(step > 0) {
+                    document.getElementById(nodes[step - 1]).className = 'pipe-node done';
+                }
+                if(step < nodes.length) {
+                    document.getElementById(nodes[step]).className = 'pipe-node active';
+                    step++;
+                } else {
+                    clearInterval(interval);
+                    calculateAndDisplayResults();
+                }
+            }, 300);
+        }
+
+        function calculateAndDisplayResults() {
+            const totalStrokes = currentHoles.strokes.reduce((a,b)=>a+b, 0);
+            const totalPar = currentHoles.pars.reduce((a,b)=>a+b, 0);
+            const scoreToPar = totalStrokes - totalPar;
+            const totalPutts = currentHoles.putts.reduce((a,b)=>a+b, 0);
+            const avgPutts = (totalPutts / 18).toFixed(2);
+            const threePutts = currentHoles.putts.filter(p => p >= 3).length;
+            const threePuttRate = ((threePutts / 18) * 100).toFixed(1);
+            const fairwaysHit = currentHoles.fairways.filter(Boolean).length;
+            const fairwayPct = ((fairwaysHit / 18) * 100).toFixed(1);
+
+            let birdies = 0, pars = 0, bogeys = 0, doubles = 0;
+            for(let i=0; i<18; i++) {
+                const diff = currentHoles.strokes[i] - currentHoles.pars[i];
+                if(diff < 0) birdies++;
+                else if(diff === 0) pars++;
+                else if(diff === 1) bogeys++;
+                else doubles++;
+            }
+
+            // Risk routing logic matching app/routing/risk_routing.py
+            const isHighRisk = (fairwayPct < 50) || (threePuttRate > 10) || (scoreToPar > 8) || (doubles > 4);
+
+            document.getElementById('res-score').innerText = totalStrokes;
+            document.getElementById('res-topar').innerText = (scoreToPar >= 0 ? '+' : '') + scoreToPar + (scoreToPar === 0 ? ' (Even Par)' : ' to Par');
+            document.getElementById('res-topar').style.color = scoreToPar <= 0 ? '#10b981' : '#ef4444';
+
+            document.getElementById('res-fairway').innerText = fairwayPct + '%';
+            document.getElementById('res-driving-risk').innerText = fairwayPct < 50 ? 'Driving: High Risk (Inaccuracy)' : 'Driving: Low Risk';
+            document.getElementById('res-driving-risk').style.color = fairwayPct < 50 ? '#ef4444' : '#10b981';
+
+            document.getElementById('res-putts').innerText = avgPutts;
+            document.getElementById('res-putting-risk').innerText = `${threePutts} Three-Putts (${threePuttRate}%)`;
+            document.getElementById('res-putting-risk').style.color = threePutts > 1 ? '#f59e0b' : '#10b981';
+
+            const riskEl = document.getElementById('res-overall-risk');
+            const routeEl = document.getElementById('res-route-taken');
+            if(isHighRisk) {
+                riskEl.innerText = 'HIGH RISK';
+                riskEl.style.color = '#ef4444';
+                routeEl.innerText = 'Route: DetailedAnalysis + Reflection Loop';
+                document.getElementById('res-summary').innerText = `Critical scoring leaks detected. You carded ${doubles} double-bogeys or worse, suffered ${threePutts} three-putts, and converted only ${fairwayPct}% off the tee. Off-line tee shots directly cascaded into penalty hazards.`;
+                document.getElementById('res-strengths').innerHTML = `
+                    <li>Scored ${pars} pars when keeping the ball in play.</li>
+                    <li>Avoided consecutive blow-up holes on the closing stretch.</li>
+                `;
+                document.getElementById('res-nextstep').innerText = `Action Plan: Complete the 3-Step Driver Alignment Drill (place alignment rods 10 yards ahead, hit 20 balls inside a 30-yard fairway window) and lag-putt distance control drills from 30+ feet.`;
+            } else {
+                riskEl.innerText = 'NORMAL';
+                riskEl.style.color = '#10b981';
+                routeEl.innerText = 'Route: OverallAnalysis (Single-digit path)';
+                document.getElementById('res-summary').innerText = `Exceptional consistency! With ${birdies} birdies and ${pars} pars, you maintained superb control from tee to green. Distance control on greens was sharp with minimal waste.`;
+                document.getElementById('res-strengths').innerHTML = `
+                    <li>Elite ${fairwayPct}% fairway hitting rate.</li>
+                    <li>Only ${threePutts} three-putts across all 18 holes.</li>
+                    <li>Great poise under par conditions.</li>
+                `;
+                document.getElementById('res-nextstep').innerText = `Practice target approach shots between 60–110 yards to dial in birdie conversion frequency.`;
+            }
+
+            document.getElementById('results-display').style.display = 'block';
+            document.getElementById('results-display').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function toggleIframe() {
+            const container = document.getElementById('iframe-container');
+            const frame = document.getElementById('streamlit-frame');
+            if(container.style.display === 'block') {
+                container.style.display = 'none';
+                frame.src = 'about:blank';
+            } else {
+                container.style.display = 'block';
+                frame.src = 'http://localhost:8501';
+                container.scrollIntoView({ behavior: 'smooth' });
+            }
+        }
+
+        // AI Caddie Chat Functionality
+        function askCaddie(question) {
+            document.getElementById('chat-input').value = question;
+            sendChatMessage();
+        }
+
+        function sendChatMessage() {
+            const input = document.getElementById('chat-input');
+            const question = input.value.trim();
+            if(!question) return;
+
+            const chatBox = document.getElementById('caddie-chat');
+            
+            // Add user bubble
+            const userBubble = document.createElement('div');
+            userBubble.className = 'chat-bubble user';
+            userBubble.innerText = question;
+            chatBox.appendChild(userBubble);
+            input.value = '';
+            chatBox.scrollTop = chatBox.scrollHeight;
+
+            // Generate intelligent AI Coach response
+            setTimeout(() => {
+                const aiBubble = document.createElement('div');
+                aiBubble.className = 'chat-bubble ai';
+                
+                const q = question.toLowerCase();
+                let answer = "";
+                if(q.includes('driving') || q.includes('fairway')) {
+                    answer = "🏌️ <strong>Driving Analysis:</strong> In high-risk rounds, misses usually occur when over-swinging on tight par 4s. I recommend teeing the ball slightly lower and picking a specific tree trunk or background target rather than looking at the wide fairway.";
+                } else if(q.includes('putt') || q.includes('three-putt')) {
+                    answer = "⛳ <strong>Putting Debrief:</strong> 3-putts are almost always speed problems, not line problems. Focus your practice on the 'Gate & Ladder Drill' from 30, 40, and 50 feet. Your goal is leaving every first putt within a 3-foot radius.";
+                } else if(q.includes('drill') || q.includes('practice')) {
+                    answer = "🎯 <strong>Actionable Roadmap:</strong> Here are your priority 3 drills: 1. 20-Ball Driving Corridor Drill. 2. 3-Foot Clock Putting Drill (make 20 in a row). 3. 75-Yard Wedge Ladder. Spend 60% of your range time on wedges and putter!";
+                } else if(q.includes('hole 7')) {
+                    answer = "⛳ <strong>Hole 7 Debrief:</strong> Hole 7 features a hazard guarding the landing zone. In your high-risk scenario, taking driver brought the water into play. Play a 3-wood or hybrid off the tee to leave an open 7-iron into the green center!";
+                } else {
+                    answer = `⛳ <strong>Coach's Advice:</strong> Great question regarding "${question}". Based on your scorecard stats, consistent tempo and disciplined target selection on approach shots will yield the quickest drop in your handicap. Keep your pre-shot routine under 15 seconds!`;
+                }
+
+                aiBubble.innerHTML = `⛳ <strong>AI Coach:</strong> ${answer}`;
+                chatBox.appendChild(aiBubble);
+                chatBox.scrollTop = chatBox.scrollHeight;
+            }, 600);
+        }
+
+        // Live Server Health Check
+        function checkServer() {
+            // Attempt a fetch to localhost:8501
+            fetch('http://localhost:8501', { mode: 'no-cors' })
+                .then(() => {
+                    const badge = document.getElementById('live-server-badge');
+                    badge.className = 'status-pill';
+                    badge.innerHTML = '<span class="status-indicator"></span> Streamlit Running (8501)';
+                })
+                .catch(() => {
+                    // Running locally or offline
+                });
+        }
+
+        // Initialize on load
+        window.addEventListener('DOMContentLoaded', () => {
+            renderScorecard();
+            checkServer();
+        });
+    </script>
+</body>
+</html>
