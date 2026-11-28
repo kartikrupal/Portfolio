@@ -1,0 +1,90 @@
+<!-- 
+  =============================================================
+  Hate Speech Detector - Embeddable HTML Component
+  Scoped classes with prefix 'hs-' to avoid CSS namespace clashes.
+  =============================================================
+-->
+
+<div id="hs-moderation-widget" class="hs-widget-card">
+  <div class="hs-card-header">
+    <div class="hs-header-title">
+      <span class="hs-header-icon">🛡️</span>
+      <h3>Content Moderation AI</h3>
+    </div>
+    <span class="hs-status-badge hs-badge-idle" id="hs-header-status">Ready</span>
+  </div>
+
+  <div class="hs-card-body">
+    <label for="hs-text-input" class="hs-input-label">Enter text to evaluate for toxicity:</label>
+    <div class="hs-textarea-wrapper">
+      <textarea 
+        id="hs-text-input" 
+        class="hs-textarea" 
+        rows="4" 
+        placeholder="Type or paste a message, comment, or post here..."
+        maxlength="1000"
+      ></textarea>
+      <div class="hs-char-counter"><span id="hs-char-count">0</span>/1000</div>
+    </div>
+
+    <div class="hs-actions">
+      <button type="button" id="hs-clear-btn" class="hs-btn hs-btn-secondary">Clear</button>
+      <button type="button" id="hs-analyze-btn" class="hs-btn hs-btn-primary">
+        <span class="hs-btn-text">Analyze Content</span>
+        <span class="hs-spinner" id="hs-spinner" style="display: none;"></span>
+      </button>
+    </div>
+
+    <!-- Results Section -->
+    <div id="hs-results-section" class="hs-results-section" style="display: none;">
+      <div class="hs-result-overview">
+        <div class="hs-classification-tag" id="hs-classification-tag">
+          <span class="hs-result-icon" id="hs-result-icon">⚪</span>
+          <span class="hs-result-label" id="hs-result-label">Neither</span>
+        </div>
+        <div class="hs-confidence-pill" id="hs-confidence-pill">Confidence: --%</div>
+      </div>
+
+      <!-- Probability Bars -->
+      <div class="hs-breakdown">
+        <div class="hs-bar-group">
+          <div class="hs-bar-header">
+            <span>Hate Speech</span>
+            <span id="hs-prob-hate">0%</span>
+          </div>
+          <div class="hs-progress-track">
+            <div class="hs-progress-fill hs-fill-hate" id="hs-bar-hate" style="width: 0%;"></div>
+          </div>
+        </div>
+
+        <div class="hs-bar-group">
+          <div class="hs-bar-header">
+            <span>Offensive Language</span>
+            <span id="hs-prob-offensive">0%</span>
+          </div>
+          <div class="hs-progress-track">
+            <div class="hs-progress-fill hs-fill-offensive" id="hs-bar-offensive" style="width: 0%;"></div>
+          </div>
+        </div>
+
+        <div class="hs-bar-group">
+          <div class="hs-bar-header">
+            <span>Clean / Neither</span>
+            <span id="hs-prob-neither">0%</span>
+          </div>
+          <div class="hs-progress-track">
+            <div class="hs-progress-fill hs-fill-neither" id="hs-bar-neither" style="width: 0%;"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="hs-meta-footer">
+        <span id="hs-latency">Latency: -- ms</span>
+        <span class="hs-powered-by">Powered by Deep Learning NLP</span>
+      </div>
+    </div>
+
+    <!-- Error Banner -->
+    <div id="hs-error-banner" class="hs-error-banner" style="display: none;"></div>
+  </div>
+</div>

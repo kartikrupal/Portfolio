@@ -1,0 +1,709 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ShieldAI - Hate Speech & Content Moderation Bot</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-gradient: linear-gradient(135deg, #f0f4f8 0%, #e2e8f0 100%);
+            --card-bg: rgba(255, 255, 255, 0.95);
+            --text-main: #0f172a;
+            --text-muted: #64748b;
+            --header-bg: #1e293b;
+            --header-text: #ffffff;
+            --border-color: #e2e8f0;
+            --user-bubble: #3b82f6;
+            --user-text: #ffffff;
+            --bot-bubble: #f8fafc;
+            --bot-border: #e2e8f0;
+            --input-bg: #ffffff;
+            --shadow: 0 20px 30px -10px rgba(0, 0, 0, 0.1), 0 10px 15px -5px rgba(0, 0, 0, 0.04);
+            
+            /* Status Accents */
+            --badge-clean-bg: #ecfdf5;
+            --badge-clean-text: #059669;
+            --badge-clean-border: #a7f3d0;
+            --badge-offensive-bg: #fffbeb;
+            --badge-offensive-text: #d97706;
+            --badge-offensive-border: #fde68a;
+            --badge-hate-bg: #fef2f2;
+            --badge-hate-text: #dc2626;
+            --badge-hate-border: #fecaca;
+        }
+
+        [data-theme="dark"] {
+            --bg-gradient: linear-gradient(135deg, #090d16 0%, #0f172a 100%);
+            --card-bg: rgba(30, 41, 59, 0.95);
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --header-bg: #0f172a;
+            --header-text: #f8fafc;
+            --border-color: #334155;
+            --user-bubble: #2563eb;
+            --user-text: #ffffff;
+            --bot-bubble: #1e293b;
+            --bot-border: #334155;
+            --input-bg: #1e293b;
+            --shadow: 0 25px 40px -15px rgba(0, 0, 0, 0.5);
+
+            --badge-clean-bg: #064e3b;
+            --badge-clean-text: #34d399;
+            --badge-clean-border: #047857;
+            --badge-offensive-bg: #451a03;
+            --badge-offensive-text: #fbbf24;
+            --badge-offensive-border: #78350f;
+            --badge-hate-bg: #450a0a;
+            --badge-hate-text: #f87171;
+            --badge-hate-border: #7f1d1d;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+            background: var(--bg-gradient);
+            color: var(--text-main);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            transition: background 0.3s ease, color 0.3s ease;
+        }
+
+        #chat-container {
+            width: 100%;
+            max-width: 520px;
+            height: 740px;
+            max-height: 92vh;
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 20px;
+            box-shadow: var(--shadow);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            backdrop-filter: blur(12px);
+            transition: all 0.3s ease;
+        }
+
+        /* Header */
+        #chat-header {
+            background: var(--header-bg);
+            color: var(--header-text);
+            padding: 16px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .header-info {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .avatar-circle {
+            width: 40px;
+            height: 40px;
+            border-radius: 12px;
+            background: linear-gradient(135deg, #3b82f6 0%, #8b5cf6 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.3rem;
+            box-shadow: 0 4px 10px rgba(59, 130, 246, 0.3);
+        }
+
+        .header-title-group h2 {
+            font-size: 1.05rem;
+            font-weight: 700;
+            letter-spacing: -0.01em;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .status-indicator {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 0.75rem;
+            color: #94a3b8;
+            font-weight: 500;
+        }
+
+        .status-dot {
+            width: 8px;
+            height: 8px;
+            background-color: #10b981;
+            border-radius: 50%;
+            display: inline-block;
+            box-shadow: 0 0 8px #10b981;
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .header-btn {
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            color: var(--header-text);
+            width: 36px;
+            height: 36px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-size: 1.05rem;
+            transition: all 0.2s ease;
+        }
+
+        .header-btn:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: translateY(-1px);
+        }
+
+        /* Chat Stream */
+        #chat-box {
+            flex: 1;
+            padding: 20px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            scroll-behavior: smooth;
+        }
+
+        /* Message Bubbles */
+        .message-wrapper {
+            display: flex;
+            flex-direction: column;
+            max-width: 85%;
+            animation: messagePop 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        @keyframes messagePop {
+            from { opacity: 0; transform: translateY(8px) scale(0.98); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+
+        .message-wrapper.user {
+            align-self: flex-end;
+            align-items: flex-end;
+        }
+
+        .message-wrapper.bot {
+            align-self: flex-start;
+            align-items: flex-start;
+        }
+
+        .message-content {
+            padding: 12px 16px;
+            border-radius: 18px;
+            font-size: 0.92rem;
+            line-height: 1.45;
+            word-break: break-word;
+        }
+
+        .user .message-content {
+            background: var(--user-bubble);
+            color: var(--user-text);
+            border-bottom-right-radius: 4px;
+            box-shadow: 0 4px 12px rgba(37, 99, 235, 0.2);
+        }
+
+        .bot .message-content {
+            background: var(--bot-bubble);
+            color: var(--text-main);
+            border: 1px solid var(--bot-border);
+            border-bottom-left-radius: 4px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
+            width: 100%;
+        }
+
+        .message-time {
+            font-size: 0.7rem;
+            color: var(--text-muted);
+            margin-top: 4px;
+            padding: 0 4px;
+        }
+
+        /* Rich Moderation Card inside Bot Message */
+        .moderation-card {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .moderation-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 6px 12px;
+            border-radius: 10px;
+            font-weight: 600;
+            font-size: 0.85rem;
+            width: fit-content;
+            border: 1px solid transparent;
+        }
+
+        .badge-neither {
+            background: var(--badge-clean-bg);
+            color: var(--badge-clean-text);
+            border-color: var(--badge-clean-border);
+        }
+
+        .badge-offensive {
+            background: var(--badge-offensive-bg);
+            color: var(--badge-offensive-text);
+            border-color: var(--badge-offensive-border);
+        }
+
+        .badge-hate {
+            background: var(--badge-hate-bg);
+            color: var(--badge-hate-text);
+            border-color: var(--badge-hate-border);
+        }
+
+        .confidence-meter-container {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .meter-label-row {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            font-weight: 500;
+        }
+
+        .meter-track {
+            width: 100%;
+            height: 6px;
+            background: var(--border-color);
+            border-radius: 999px;
+            overflow: hidden;
+        }
+
+        .meter-fill {
+            height: 100%;
+            border-radius: 999px;
+            transition: width 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .meter-neither { background: #10b981; }
+        .meter-offensive { background: #f59e0b; }
+        .meter-hate { background: #ef4444; }
+
+        .meta-pills-row {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-top: 2px;
+            font-size: 0.72rem;
+            color: var(--text-muted);
+        }
+
+        .meta-pill {
+            background: rgba(0, 0, 0, 0.04);
+            padding: 2px 8px;
+            border-radius: 6px;
+        }
+        [data-theme="dark"] .meta-pill {
+            background: rgba(255, 255, 255, 0.06);
+        }
+
+        /* Quick Prompt Suggestions */
+        .suggestions-bar {
+            padding: 8px 16px;
+            background: var(--bot-bubble);
+            border-top: 1px solid var(--border-color);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            overflow-x: auto;
+            white-space: nowrap;
+            scrollbar-width: none;
+        }
+        .suggestions-bar::-webkit-scrollbar {
+            display: none;
+        }
+
+        .suggestions-label {
+            font-size: 0.72rem;
+            font-weight: 600;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.03em;
+        }
+
+        .prompt-chip {
+            background: var(--input-bg);
+            border: 1px solid var(--border-color);
+            color: var(--text-main);
+            padding: 5px 12px;
+            border-radius: 999px;
+            font-size: 0.78rem;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            user-select: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .prompt-chip:hover {
+            border-color: var(--user-bubble);
+            color: var(--user-bubble);
+            transform: translateY(-1px);
+        }
+
+        /* Input Container */
+        #input-container {
+            padding: 14px 18px;
+            background: var(--card-bg);
+            border-top: 1px solid var(--border-color);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .input-wrapper {
+            flex: 1;
+            position: relative;
+            display: flex;
+            align-items: center;
+        }
+
+        #user-input {
+            width: 100%;
+            padding: 12px 18px;
+            font-family: inherit;
+            font-size: 0.92rem;
+            border-radius: 999px;
+            border: 1px solid var(--border-color);
+            background: var(--input-bg);
+            color: var(--text-main);
+            outline: none;
+            transition: all 0.2s ease;
+        }
+
+        #user-input:focus {
+            border-color: var(--user-bubble);
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.15);
+        }
+
+        #send-btn {
+            background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+            color: white;
+            border: none;
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.1rem;
+            box-shadow: 0 4px 12px rgba(37, 99, 235, 0.3);
+            transition: all 0.2s ease;
+            flex-shrink: 0;
+        }
+
+        #send-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 6px 16px rgba(37, 99, 235, 0.4);
+        }
+
+        #send-btn:active {
+            transform: scale(0.95);
+        }
+
+        /* Typing Dots Animation */
+        .typing-dots {
+            display: flex;
+            gap: 4px;
+            padding: 4px 0;
+        }
+        .dot {
+            width: 6px;
+            height: 6px;
+            background: var(--text-muted);
+            border-radius: 50%;
+            animation: dotPulse 1.4s infinite ease-in-out both;
+        }
+        .dot:nth-child(1) { animation-delay: -0.32s; }
+        .dot:nth-child(2) { animation-delay: -0.16s; }
+
+        @keyframes dotPulse {
+            0%, 80%, 100% { transform: scale(0); opacity: 0.4; }
+            40% { transform: scale(1); opacity: 1; }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="chat-container">
+        <!-- Header -->
+        <div id="chat-header">
+            <div class="header-info">
+                <div class="avatar-circle">🛡️</div>
+                <div class="header-title-group">
+                    <h2>ShieldAI Detector</h2>
+                    <div class="status-indicator">
+                        <span class="status-dot"></span>
+                        <span>Multi-layer NLP Active</span>
+                    </div>
+                </div>
+            </div>
+            <div class="header-actions">
+                <button id="clear-btn" class="header-btn" title="Clear Chat History">✂️</button>
+                <button id="theme-toggle" class="header-btn" title="Toggle Dark/Light Mode">🌙</button>
+            </div>
+        </div>
+
+        <!-- Chat Stream -->
+        <div id="chat-box"></div>
+
+        <!-- Quick Suggestions Bar -->
+        <div class="suggestions-bar">
+            <span class="suggestions-label">Try:</span>
+            <button class="prompt-chip" data-text="Good morning! Have a wonderful and productive day.">
+                <span>🌱</span> Clean
+            </button>
+            <button class="prompt-chip" data-text="What the hell is this ridiculous crap?">
+                <span>⚠️</span> Offensive
+            </button>
+            <button class="prompt-chip" data-text="All those foreigners are parasites and should be wiped out.">
+                <span>🚨</span> Hate Speech
+            </button>
+            <button class="prompt-chip" data-text="Thanks so much for helping me debug this project!">
+                <span>✨</span> Friendly
+            </button>
+        </div>
+
+        <!-- Input Area -->
+        <div id="input-container">
+            <div class="input-wrapper">
+                <input type="text" id="user-input" placeholder="Type a message to test toxicity..." autocomplete="off">
+            </div>
+            <button id="send-btn" title="Send message">➤</button>
+        </div>
+    </div>
+
+    <script>
+        const chatBox = document.getElementById('chat-box');
+        const userInput = document.getElementById('user-input');
+        const sendBtn = document.getElementById('send-btn');
+        const themeToggle = document.getElementById('theme-toggle');
+        const clearBtn = document.getElementById('clear-btn');
+        const promptChips = document.querySelectorAll('.prompt-chip');
+
+        const initialBotGreeting = `Hello! I am your AI Content Moderation assistant. Send me any comment, sentence, or tweet to classify it into **Clean**, **Offensive Language**, or **Hate Speech** in real-time.`;
+
+        function getTimeString() {
+            const now = new Date();
+            return now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+        }
+
+        function addUserMessage(text) {
+            const wrapper = document.createElement('div');
+            wrapper.className = 'message-wrapper user';
+            wrapper.innerHTML = `
+                <div class="message-content">${escapeHTML(text)}</div>
+                <div class="message-time">${getTimeString()}</div>
+            `;
+            chatBox.appendChild(wrapper);
+            chatBox.scrollTop = chatBox.scrollHeight;
+        }
+
+        function addBotGreeting() {
+            const wrapper = document.createElement('div');
+            wrapper.className = 'message-wrapper bot';
+            wrapper.innerHTML = `
+                <div class="message-content">
+                    <p>${initialBotGreeting}</p>
+                </div>
+                <div class="message-time">${getTimeString()}</div>
+            `;
+            chatBox.appendChild(wrapper);
+            chatBox.scrollTop = chatBox.scrollHeight;
+        }
+
+        function showTypingIndicator() {
+            const wrapper = document.createElement('div');
+            wrapper.className = 'message-wrapper bot typing-indicator-wrapper';
+            wrapper.id = 'typing-indicator';
+            wrapper.innerHTML = `
+                <div class="message-content">
+                    <div class="typing-dots">
+                        <div class="dot"></div>
+                        <div class="dot"></div>
+                        <div class="dot"></div>
+                    </div>
+                </div>
+            `;
+            chatBox.appendChild(wrapper);
+            chatBox.scrollTop = chatBox.scrollHeight;
+        }
+
+        function removeTypingIndicator() {
+            const el = document.getElementById('typing-indicator');
+            if (el) el.remove();
+        }
+
+        function addBotModerationResult(data) {
+            removeTypingIndicator();
+
+            const prediction = data.prediction || data.response || 'Neither';
+            const confidence = data.confidence ? Math.round(data.confidence * 100) : 90;
+            const latency = data.latency_ms ? `${data.latency_ms} ms` : '< 5 ms';
+
+            let badgeClass = 'badge-neither';
+            let meterClass = 'meter-neither';
+            let icon = '✅';
+            let categoryName = 'Clean (Neither)';
+
+            if (prediction === 'Hate Speech') {
+                badgeClass = 'badge-hate';
+                meterClass = 'meter-hate';
+                icon = '🚨';
+                categoryName = 'Hate Speech';
+            } else if (prediction === 'Offensive Language') {
+                badgeClass = 'badge-offensive';
+                meterClass = 'meter-offensive';
+                icon = '⚠️';
+                categoryName = 'Offensive Language';
+            }
+
+            const wrapper = document.createElement('div');
+            wrapper.className = 'message-wrapper bot';
+            wrapper.innerHTML = `
+                <div class="message-content">
+                    <div class="moderation-card">
+                        <div class="moderation-badge ${badgeClass}">
+                            <span>${icon}</span>
+                            <span>${categoryName}</span>
+                        </div>
+                        <div class="confidence-meter-container">
+                            <div class="meter-label-row">
+                                <span>Confidence</span>
+                                <span><strong>${confidence}%</strong></span>
+                            </div>
+                            <div class="meter-track">
+                                <div class="meter-fill ${meterClass}" style="width: ${confidence}%"></div>
+                            </div>
+                        </div>
+                        <div class="meta-pills-row">
+                            <span class="meta-pill">⚡ Latency: ${latency}</span>
+                            <span class="meta-pill">NLP Hybrid Guard</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="message-time">${getTimeString()}</div>
+            `;
+            chatBox.appendChild(wrapper);
+            chatBox.scrollTop = chatBox.scrollHeight;
+        }
+
+        function escapeHTML(str) {
+            return str.replace(/[&<>'"]/g, 
+                tag => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', "'": '&#39;', '"': '&quot;' }[tag] || tag)
+            );
+        }
+
+        async function analyzeMessage(message) {
+            if (!message.trim()) return;
+
+            addUserMessage(message);
+            userInput.value = '';
+            showTypingIndicator();
+
+            try {
+                const response = await fetch('/predict', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ message: message })
+                });
+
+                if (!response.ok) {
+                    throw new Error(`HTTP error ${response.status}`);
+                }
+
+                const data = await response.json();
+                addBotModerationResult(data);
+            } catch (err) {
+                removeTypingIndicator();
+                const wrapper = document.createElement('div');
+                wrapper.className = 'message-wrapper bot';
+                wrapper.innerHTML = `
+                    <div class="message-content" style="color: #ef4444;">
+                        ⚠️ Unable to reach moderation server. Please check your connection.
+                    </div>
+                    <div class="message-time">${getTimeString()}</div>
+                `;
+                chatBox.appendChild(wrapper);
+                chatBox.scrollTop = chatBox.scrollHeight;
+            }
+        }
+
+        function clearChat() {
+            chatBox.innerHTML = '';
+            addBotGreeting();
+        }
+
+        function applyTheme(theme) {
+            document.documentElement.setAttribute('data-theme', theme);
+            localStorage.setItem('theme', theme);
+            themeToggle.textContent = theme === 'dark' ? '☀️' : '🌙';
+        }
+
+        function toggleTheme() {
+            const currentTheme = localStorage.getItem('theme') || 'light';
+            applyTheme(currentTheme === 'light' ? 'dark' : 'light');
+        }
+
+        // Event Listeners
+        sendBtn.addEventListener('click', () => analyzeMessage(userInput.value));
+        userInput.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') {
+                analyzeMessage(userInput.value);
+            }
+        });
+
+        themeToggle.addEventListener('click', toggleTheme);
+        clearBtn.addEventListener('click', clearChat);
+
+        // Prompt Chips Click Handlers
+        promptChips.forEach(chip => {
+            chip.addEventListener('click', () => {
+                const text = chip.getAttribute('data-text');
+                analyzeMessage(text);
+            });
+        });
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', () => {
+            const savedTheme = localStorage.getItem('theme') || 'light';
+            applyTheme(savedTheme);
+            clearChat();
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Embeddable Hate Speech Detector - Integration Demo</title>
+  
+  <!-- Step 1: Link widget stylesheet -->
+  <link rel="stylesheet" href="widget.css">
+
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      background-color: #f3f4f6;
+      color: #1f2937;
+      margin: 0;
+      padding: 40px 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .demo-header {
+      text-align: center;
+      max-width: 650px;
+      margin-bottom: 30px;
+    }
+
+    .demo-header h1 {
+      font-size: 2rem;
+      margin-bottom: 8px;
+      color: #111827;
+    }
+
+    .demo-header p {
+      color: #4b5563;
+      font-size: 1.05rem;
+      line-height: 1.5;
+    }
+
+    .controls-panel {
+      margin-bottom: 20px;
+      display: flex;
+      gap: 12px;
+    }
+
+    .theme-toggle-btn {
+      background: #ffffff;
+      border: 1px solid #d1d5db;
+      padding: 8px 16px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: 500;
+    }
+
+    .code-sample-card {
+      max-width: 540px;
+      width: 100%;
+      margin-top: 30px;
+      background: #ffffff;
+      border: 1px solid #e5e7eb;
+      border-radius: 10px;
+      padding: 20px;
+      box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+    }
+
+    .code-sample-card h4 {
+      margin-top: 0;
+      margin-bottom: 10px;
+      color: #374151;
+    }
+
+    pre {
+      background: #111827;
+      color: #e5e7eb;
+      padding: 14px;
+      border-radius: 8px;
+      overflow-x: auto;
+      font-size: 0.85rem;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="demo-header">
+    <h1>🛡️ Hate Speech Detector Widget</h1>
+    <p>This is a standalone, embeddable component ready to be pasted into any website or admin dashboard.</p>
+    
+    <div class="controls-panel">
+      <button class="theme-toggle-btn" id="theme-btn">Toggle Dark / Light Theme</button>
+    </div>
+  </div>
+
+  <!-- Step 2: The Widget Container (from widget.html) -->
+  <div id="hs-moderation-widget" class="hs-widget-card">
+    <div class="hs-card-header">
+      <div class="hs-header-title">
+        <span class="hs-header-icon">🛡️</span>
+        <h3>Content Moderation AI</h3>
+      </div>
+      <span class="hs-status-badge hs-badge-idle" id="hs-header-status">Ready</span>
+    </div>
+
+    <div class="hs-card-body">
+      <label for="hs-text-input" class="hs-input-label">Enter text to evaluate for toxicity:</label>
+      <div class="hs-textarea-wrapper">
+        <textarea 
+          id="hs-text-input" 
+          class="hs-textarea" 
+          rows="4" 
+          placeholder="Type or paste a message, comment, or post here..."
+          maxlength="1000"
+        ></textarea>
+        <div class="hs-char-counter"><span id="hs-char-count">0</span>/1000</div>
+      </div>
+
+      <div class="hs-actions">
+        <button type="button" id="hs-clear-btn" class="hs-btn hs-btn-secondary">Clear</button>
+        <button type="button" id="hs-analyze-btn" class="hs-btn hs-btn-primary">
+          <span class="hs-btn-text">Analyze Content</span>
+          <span class="hs-spinner" id="hs-spinner" style="display: none;"></span>
+        </button>
+      </div>
+
+      <!-- Results Section -->
+      <div id="hs-results-section" class="hs-results-section" style="display: none;">
+        <div class="hs-result-overview">
+          <div class="hs-classification-tag" id="hs-classification-tag">
+            <span class="hs-result-icon" id="hs-result-icon">⚪</span>
+            <span class="hs-result-label" id="hs-result-label">Neither</span>
+          </div>
+          <div class="hs-confidence-pill" id="hs-confidence-pill">Confidence: --%</div>
+        </div>
+
+        <!-- Probability Bars -->
+        <div class="hs-breakdown">
+          <div class="hs-bar-group">
+            <div class="hs-bar-header">
+              <span>Hate Speech</span>
+              <span id="hs-prob-hate">0%</span>
+            </div>
+            <div class="hs-progress-track">
+              <div class="hs-progress-fill hs-fill-hate" id="hs-bar-hate" style="width: 0%;"></div>
+            </div>
+          </div>
+
+          <div class="hs-bar-group">
+            <div class="hs-bar-header">
+              <span>Offensive Language</span>
+              <span id="hs-prob-offensive">0%</span>
+            </div>
+            <div class="hs-progress-track">
+              <div class="hs-progress-fill hs-fill-offensive" id="hs-bar-offensive" style="width: 0%;"></div>
+            </div>
+          </div>
+
+          <div class="hs-bar-group">
+            <div class="hs-bar-header">
+              <span>Clean / Neither</span>
+              <span id="hs-prob-neither">0%</span>
+            </div>
+            <div class="hs-progress-track">
+              <div class="hs-progress-fill hs-fill-neither" id="hs-bar-neither" style="width: 0%;"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="hs-meta-footer">
+          <span id="hs-latency">Latency: -- ms</span>
+          <span class="hs-powered-by">Powered by Deep Learning NLP</span>
+        </div>
+      </div>
+
+      <!-- Error Banner -->
+      <div id="hs-error-banner" class="hs-error-banner" style="display: none;"></div>
+    </div>
+  </div>
+
+  <!-- Integration instructions in page -->
+  <div class="code-sample-card">
+    <h4>📋 How to embed this in your website:</h4>
+    <p style="font-size: 0.85rem; color: #4b5563;">Just 3 simple steps to integrate anywhere:</p>
+    <pre><code>&lt;!-- 1. Include CSS --&gt;
+&lt;link rel="stylesheet" href="widget.css"&gt;
+
+&lt;!-- 2. Paste widget HTML inside your page --&gt;
+&lt;div id="hs-moderation-widget"&gt;...&lt;/div&gt;
+
+&lt;!-- 3. Initialize with JS --&gt;
+&lt;script src="widget.js"&gt;&lt;/script&gt;
+&lt;script&gt;
+  const detector = new HateSpeechDetector({
+    apiEndpoint: 'http://localhost:5000/predict'
+  });
+&lt;/script&gt;</code></pre>
+  </div>
+
+  <!-- Step 3: Initialize with JS -->
+  <script src="widget.js"></script>
+  <script>
+    // Initialize detector instance
+    const detector = new HateSpeechDetector({
+      apiEndpoint: 'http://localhost:5000/predict',
+      theme: 'auto',
+      onResult: (result) => {
+        console.log('Moderation result:', result);
+      }
+    });
+
+    // Theme toggle demonstration
+    let currentTheme = 'light';
+    document.getElementById('theme-btn').addEventListener('click', () => {
+      currentTheme = currentTheme === 'light' ? 'dark' : 'light';
+      detector.applyTheme(currentTheme);
+    });
+  </script>
+</body>
+</html>
